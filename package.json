@@ -20,11 +20,9 @@
     "react-intersection-observer": "^11.0.0",
     "react-parallax-tilt": "^1.7.337",
     "react-scroll": "^1.9.3",
-    "react-tsparticles": "^2.12.2",
     "react-type-animation": "^3.2.0",
     "react-typed": "^2.0.12",
-    "swiper": "^14.1.0",
-    "tsparticles": "^4.3.2"
+    "swiper": "^14.1.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
