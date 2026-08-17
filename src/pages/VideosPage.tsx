@@ -75,7 +75,8 @@ export default function VideosPage() {
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-        
+        @keyframes bounceDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+
         /* ✅ Rotación 360° para tarjetas */
         @keyframes rotate360 { 
           0% { transform: rotateY(0deg); }
@@ -95,45 +96,73 @@ export default function VideosPage() {
       <Header data={institucion} />
 
       <main>
-        {/* ==================== HERO SECTION CON CARRUSEL ==================== */}
-        <section style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: -2 }}>
-            {contenido?.portada && contenido.portada.length > 0 ? (
-              contenido.portada.map((portada, index) => (
-                <div key={portada.portada_id} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: index === currentSlide ? 1 : 0, transition: 'opacity 1s ease-in-out', zIndex: index === currentSlide ? 1 : 0 }}>
-                  <img src={getImageUrl(portada.portada_imagen)} alt={portada.portada_titulo || `Portada ${index + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                </div>
-              ))
-            ) : (
-              <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${primary}40 0%, ${secondary}40 100%)` }}></div>
-            )}
-          </div>
-          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: -1 }}></div>
+{/* ==================== HERO (50vh) ==================== */}
+<section style={{ position: 'relative', minHeight: '50vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+  <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+    {contenido?.portada && contenido.portada.length > 0 ? (
+      contenido.portada.map((portada, index) => (
+        <div 
+          key={portada.portada_id} 
+          style={{ 
+            position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', 
+            opacity: index === currentSlide ? 1 : 0, 
+            transition: 'opacity 1s ease-in-out', 
+            zIndex: index === currentSlide ? 1 : 0 
+          }}
+        >
+          <img src={getImageUrl(portada.portada_imagen)} alt={portada.portada_titulo || `Portada ${index + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        </div>
+      ))
+    ) : (
+      <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${primary}40 0%, ${secondary}40 100%)` }}></div>
+    )}
+    <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)' }}></div>
+  </div>
 
-          <div style={{ textAlign: 'center', color: '#fff', padding: '2rem', maxWidth: '1200px', margin: '0 auto', animation: 'fadeInUp 1s ease-out', position: 'relative', zIndex: 1 }}>
-            <div style={{ width: '150px', height: '150px', margin: '0 auto 2rem', background: '#fff', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 40px rgba(0,0,0,0.3)', border: `5px solid ${primary}`, overflow: 'hidden' }}>
-              {institucion?.institucion_logo ? (
-                <img src={getImageUrl(institucion.institucion_logo)} alt="Logo" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
-              ) : (
-                <span style={{ fontSize: '3rem', fontWeight: 800, color: primary }}>IGP</span>
-              )}
-            </div>
-            <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 900, color: '#FFD700', margin: '0 0 1rem', textShadow: '3px 3px 6px rgba(0,0,0,0.7)', letterSpacing: '2px', lineHeight: 1.2, textTransform: 'uppercase' }}>
-              {institucion?.institucion_nombre || 'Ingeniería de Gas y Petroquímica'}
-            </h1>
-            <p style={{ fontSize: 'clamp(1rem, 2.5vw, 1.3rem)', color: '#fff', margin: '0 0 2rem', fontWeight: 400, textShadow: '2px 2px 4px rgba(0,0,0,0.6)', maxWidth: '800px', marginLeft: 'auto', marginRight: 'auto' }}>
-              Videos y Material Audiovisual
-            </p>
-         
-            {contenido?.portada && contenido.portada.length > 1 && (
-              <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', marginTop: '3rem' }}>
-                {contenido.portada.map((_, index) => (
-                  <button key={index} onClick={() => setCurrentSlide(index)} style={{ width: index === currentSlide ? '40px' : '12px', height: '12px', borderRadius: '6px', background: index === currentSlide ? primary : 'rgba(255,255,255,0.5)', border: 'none', cursor: 'pointer', transition: 'all 0.3s ease' }} aria-label={`Ir a portada ${index + 1}`} />
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
+  <div style={{ textAlign: 'center', color: '#fff', padding: '2rem', maxWidth: '1000px', margin: '0 auto', position: 'relative', zIndex: 1, animation: 'fadeInUp 1s ease-out' }}>
+    <div style={{ width: '100px', height: '100px', margin: '0 auto 1.5rem', background: '#fff', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 40px rgba(0,0,0,0.3)', border: `5px solid ${primary}`, overflow: 'hidden' }}>
+      {institucion?.institucion_logo ? (
+        <img src={getImageUrl(institucion.institucion_logo)} alt="Logo" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+      ) : (
+        <span style={{ fontSize: '2rem', fontWeight: 800, color: primary }}>IGP</span>
+      )}
+    </div>
+
+    <h1 style={{ fontSize: 'clamp(1.8rem, 4.5vw, 3rem)', fontWeight: 900, color: '#FFD700', margin: '0 0 0.75rem', textShadow: '3px 3px 6px rgba(0,0,0,0.7)', letterSpacing: '2px', lineHeight: 1.2, textTransform: 'uppercase' }}>
+      Videos Institucionales
+    </h1>
+
+    <div style={{ width: '80px', height: '4px', background: `linear-gradient(90deg, ${primary}, ${secondary})`, margin: '0 auto 1.25rem', borderRadius: '2px' }} />
+
+    <p style={{ fontSize: 'clamp(1rem, 2.2vw, 1.2rem)', color: '#fff', margin: 0, fontWeight: 400, textShadow: '2px 2px 4px rgba(0,0,0,0.6)' }}>
+      {institucion?.institucion_nombre || 'Ingeniería de Gas y Petroquímica'}
+    </p>
+
+    {contenido?.portada && contenido.portada.length > 1 && (
+      <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', marginTop: '2rem' }}>
+        {contenido.portada.map((_, index) => (
+          <button key={index} onClick={() => setCurrentSlide(index)} style={{ width: index === currentSlide ? '40px' : '10px', height: '10px', borderRadius: '6px', background: index === currentSlide ? primary : 'rgba(255,255,255,0.5)', border: 'none', cursor: 'pointer', transition: 'all 0.3s ease' }} aria-label={`Ir a portada ${index + 1}`} />
+        ))}
+      </div>
+    )}
+  </div>
+
+  {/* Flecha scroll */}
+  <a
+    href="#videos-content"
+    style={{
+      position: 'absolute', bottom: '1.5rem', left: '50%', transform: 'translateX(-50%)',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.35rem',
+      color: '#fff', textDecoration: 'none', zIndex: 2,
+    }}
+  >
+    <span style={{ fontSize: '0.75rem', letterSpacing: '3px', fontWeight: 600 }}>DESCUBRE MÁS</span>
+    <span style={{ display: 'inline-block', animation: 'bounceDown 1.6s ease-in-out infinite', fontSize: '1.5rem' }}>▼</span>
+  </a>
+</section>
+
+
+
 
         {/* ==================== VIDEOS ==================== */}
         <section id="videos-content" style={{

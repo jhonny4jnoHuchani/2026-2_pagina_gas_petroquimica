@@ -14,13 +14,15 @@ import ServiciosPage from './pages/ServiciosPage';
 import OfertasAcademicasPage from './pages/OfertasAcademicasPage';
 import PublicacionesPage from './pages/PublicacionesPage';
 import EventosPage from './pages/EventosPage';
-import VideosPage from './pages/VideosPage';  
+import VideosPage from './pages/VideosPage';
+// ✅ NUEVOS IMPORTS
+import PlanEstudiosPage from './pages/PlanEstudiosPage';
+import MallaCurricularPage from './pages/MallaCurricularPage';
 
 import './index.css';
 import MisionPage from './pages/MisionPage';
 
 function Router() {
-  // ✅ Obtener hash SIN el símbolo #
   const [route, setRoute] = React.useState(() => 
     window.location.hash.replace('#', '') || 'home'
   );
@@ -28,25 +30,21 @@ function Router() {
   React.useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '') || 'home';
-      console.log('🔄 Ruta cambiada a:', hash); // Debug
+      console.log('🔄 Ruta cambiada a:', hash);
       setRoute(hash);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // Ejecutar al cargar por si ya hay hash
     handleHashChange();
     
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  console.log('📍 Ruta actual:', route); // Debug
-
-  // ✅ Routing con switch (más limpio)
   switch (route) {
     case 'historia':
       return <HistoriaPage />;
-    case 'mision-vision':  // ✅ Este es el hash que debe coincidir
+    case 'mision-vision':
       return <MisionPage />;
     case 'perfil':
       return <PerfilProfesionalPage />;
@@ -54,24 +52,29 @@ function Router() {
       return <AutoridadesPage />;
     case 'avisos':
       return <AvisosPage />;
-      case 'comunicados':
+    case 'comunicados':
       return <ComunicadosPage />;
-      case 'gaceta':
+    case 'gaceta':
       return <GacetaPage />;
-      case 'seminarios':
+    case 'seminarios':
       return <SeminariosPage />;
-      case 'cursos':
+    case 'cursos':
       return <CursosPage />;
-      case 'servicios':
+    case 'servicios':
       return <ServiciosPage />;
-      case 'ofertas-academicas':
-      return <OfertasAcademicasPage/>;
-      case 'publicaciones':
-      return <PublicacionesPage/>;
-      case 'eventos':
-      return <EventosPage/>;
-      case 'videos':
-      return <VideosPage/>; 
+    case 'ofertas-academicas':
+      return <OfertasAcademicasPage />;
+    case 'publicaciones':
+      return <PublicacionesPage />;
+    case 'eventos':
+      return <EventosPage />;
+    case 'videos':
+      return <VideosPage />;
+    // ✅ NUEVAS RUTAS
+    case 'plan-estudios':
+      return <PlanEstudiosPage />;
+    case 'malla-curricular':
+      return <MallaCurricularPage />;
   
     default:
       return <App />;
